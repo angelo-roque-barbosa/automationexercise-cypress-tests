@@ -25,7 +25,7 @@ jobs:
           persist-credentials: false
 
       - name: Instalar Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -59,13 +59,13 @@ jobs:
       # Node (e o npm que vem com ele) na versão do .nvmrc, não na da imagem do
       # runner: atualizar o npm passa a ser uma decisão tomada num PR
       - name: Instalar Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
       # a action instala as dependências com "npm ci", exatamente como no package-lock.json
       - name: Rodar testes Cypress
-        uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
+        uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601 # v7.4.11
         with:
           command: npm run test:${{ matrix.browser }}
 
@@ -108,7 +108,7 @@ jobs:
       # execução. Relatório e resumo ficam em cypress/reports/mobile.
       - name: Fumaça no celular
         if: ${{ !cancelled() && matrix.browser == 'chrome' }}
-        uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
+        uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601 # v7.4.11
         with:
           install: false
           command: npm run test:smoke:mobile
@@ -164,12 +164,12 @@ jobs:
           persist-credentials: false
 
       - name: Instalar Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
       - name: Rodar a suíte no celular
-        uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
+        uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601 # v7.4.11
         with:
           command: npm run test:mobile
 
@@ -215,7 +215,7 @@ jobs:
       # Node (e o npm que vem com ele) na versão do .nvmrc, não na da imagem do
       # runner: atualizar o npm passa a ser uma decisão tomada num PR
       - name: Instalar Node
-        uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        uses: actions/setup-node@8fccf151e3ba8038c300f83b40c8fd1e94f9c5ce # v7.2.0
         with:
           node-version-file: .nvmrc
 
@@ -224,7 +224,7 @@ jobs:
       - name: Rodar testes de bugs conhecidos
         id: bugs
         continue-on-error: true
-        uses: cypress-io/github-action@0ed14f5d30c4ad6e5e8ffb6f57dbb69150137a3f # v7.4.10
+        uses: cypress-io/github-action@0e7f4b3b230a150d0d6fc4ab044a593e2c497601 # v7.4.11
         with:
           # os bugs são do site, não do navegador: basta um. Em PR, os testes que
           # criam pedido (@creates-order) ficam de fora; push na main, execução
@@ -308,7 +308,7 @@ jobs:
           sed -i "s|__REPOSITORIO__|${REPOSITORIO}|" site/index.html
 
       - name: Enviar artefato do Pages
-        uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
+        uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf # v5.0.1
         with:
           path: site
 
